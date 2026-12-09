@@ -17,13 +17,11 @@ npm start
 ```
 Isi `DATABASE_URL` dan `JWT_SECRET` pada `.env` sebelum menjalankan. Endpoint pemeriksaan: `GET /health`.
 
-## Deploy demo ke Vercel dan Supabase (tanpa Neon)
-1. Buat proyek PostgreSQL di [Supabase](https://supabase.com/dashboard).
-2. Impor repo ini ke Vercel sebagai satu proyek dengan root direktori repo (bukan subfolder).
-3. Di pengaturan database Supabase, salin URI koneksi **Transaction pooler**. Gunakan URI itu sebagai `DATABASE_URL` di Vercel; jangan masukkan nilai rahasia ke Git atau chat.
-4. Sebelum deploy, tambahkan variabel lingkungan `DATABASE_URL`, `JWT_SECRET`, `BOOTSTRAP_ADMIN_NAME`, `BOOTSTRAP_ADMIN_USERNAME`, dan `BOOTSTRAP_ADMIN_PASSWORD` di Vercel untuk Production.
-5. `vercel.json` menjalankan migrasi database, memasukkan produk contoh, dan build frontend. Migrasi dilacak sehingga build berikutnya tidak menerapkannya ulang.
-6. Setelah deploy pertama berhasil, hapus variabel `BOOTSTRAP_ADMIN_*` dari pengaturan Vercel.
+## Deploy demo ke Vercel tanpa database
+1. Impor repo ini ke Vercel sebagai satu proyek dengan root direktori repo (bukan subfolder).
+2. Build Vercel menggunakan mode demo lokal dan tidak menjalankan migrasi atau memerlukan variabel database.
+3. Produk contoh, perubahan stok, dan transaksi disimpan hanya di browser/perangkat yang digunakan. Data tidak dibagikan atau disinkronkan ke perangkat lain; menghapus data situs akan mereset demo.
+4. Mode ini hanya untuk demo. Untuk penggunaan toko sungguhan, aktifkan backend dan PostgreSQL dengan konfigurasi terpisah.
 
 Konfigurasi Render masih tersedia di `render.yaml` sebagai alternatif. Paket gratis ditujukan untuk demo; jangan simpan data toko atau pelanggan sungguhan.
 

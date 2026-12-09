@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import DasborPemilik from "./layar-halaman/dasbor-pemilik.jsx";
+import DemoLokal from "./layar-halaman/demo-lokal.jsx";
 import LayarKasir from "./layar-halaman/layar-kasir.jsx";
 import MasukAkun from "./layar-halaman/masuk-akun.jsx";
 import { simpanToken, tokenAkses } from "./penghubung-server/_api.js";
@@ -46,6 +47,7 @@ function Aplikasi() {
   );
 }
 
-createRoot(document.getElementById("root")).render(
-  <Aplikasi />
+const akar = createRoot(document.getElementById("root"));
+akar.render(
+  import.meta.env.VITE_MODE_DEMO === "true" ? <DemoLokal /> : <Aplikasi />
 );
