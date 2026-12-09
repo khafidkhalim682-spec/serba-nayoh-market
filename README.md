@@ -17,10 +17,14 @@ npm start
 ```
 Isi `DATABASE_URL` dan `JWT_SECRET` pada `.env` sebelum menjalankan. Endpoint pemeriksaan: `GET /health`.
 
-## Deploy demo ke Render
-Blueprint di `render.yaml` membuat frontend, API, dan PostgreSQL gratis. Hubungkan repo GitHub ini sebagai Blueprint di Render Dashboard dan pilih `main`. Isi nama, username, dan kata sandi pemilik awal pada variabel `BOOTSTRAP_ADMIN_*`; migrasi database dan pembuatan akun pemilik dijalankan sekali setelah deploy API pertama. Hapus variabel bootstrap dari pengaturan API setelah deploy awal berhasil.
+## Deploy demo ke Vercel dan Neon
+1. Buat database PostgreSQL gratis di Neon.
+2. Impor repo ini ke Vercel sebagai satu proyek dengan root direktori repo (bukan subfolder).
+3. Sebelum deploy pertama, tambahkan variabel lingkungan `DATABASE_URL` dari Neon, `JWT_SECRET`, `BOOTSTRAP_ADMIN_NAME`, `BOOTSTRAP_ADMIN_USERNAME`, dan `BOOTSTRAP_ADMIN_PASSWORD` di Vercel.
+4. `vercel.json` menjalankan migrasi database dan build frontend. Migrasi dilacak sehingga build berikutnya tidak menerapkannya ulang.
+5. Setelah deploy pertama berhasil, hapus variabel `BOOTSTRAP_ADMIN_*` dari pengaturan Vercel.
 
-Paket gratis PostgreSQL Render kedaluwarsa setelah 30 hari, dan layanan gratis tidak ditujukan untuk produksi. Jangan simpan data toko atau pelanggan sungguhan pada demo ini.
+Konfigurasi Render masih tersedia di `render.yaml` sebagai alternatif. Paket gratis ditujukan untuk demo; jangan simpan data toko atau pelanggan sungguhan.
 
 ## Aturan arsitektur
 1. Frontend hanya berkomunikasi melalui `penghubung-server/`.

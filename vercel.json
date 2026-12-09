@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm --prefix 2-server-logika-toko install && npm --prefix 1-tampilan-pengguna install",
+  "buildCommand": "npm --prefix 2-server-logika-toko run migrate && npm --prefix 1-tampilan-pengguna run build",
+  "outputDirectory": "1-tampilan-pengguna/dist"
+}

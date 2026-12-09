@@ -1,11 +1,6 @@
 require("dotenv").config();
-const express=require("express"),cors=require("cors"),helmet=require("helmet"),http=require("http"),{Server}=require("socket.io");
-const app=express(),server=http.createServer(app),io=new Server(server,{cors:{origin:process.env.FRONTEND_ORIGIN||true}});
+const http=require("http"),{Server}=require("socket.io");
+const app=require("../aplikasi"),server=http.createServer(app),io=new Server(server,{cors:{origin:process.env.FRONTEND_ORIGIN||true}});
 const siaran=require("../siaran-langsung/siarkan-ke-dasbor");siaran.pasangSocket(io);
-app.use(helmet());app.use(cors({origin:process.env.FRONTEND_ORIGIN||true}));app.use(express.json({limit:"1mb"}));
-app.get("/health",(req,res)=>res.json({status:"ok"}));
-for(const nama of ["akun","produk","stok","penjualan","pemantauan","laporan","pembelian"])app.use(`/api/${nama}`,require(`../pintu-api/${nama}`));
-app.use("/api/sinkron/kasir",require("../pintu-api/terima-sinkron-kasir"));
-app.use((err,req,res,next)=>{console.error(err);res.status(500).json({pesan:process.env.NODE_ENV==="production"?"Terjadi kesalahan server.":err.message});});
 const port=Number(process.env.PORT)||4000;server.listen(port,()=>console.log(`Serba Nayoh Market API berjalan di port ${port}`));
 module.exports=server;
