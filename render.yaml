@@ -1,7 +1,45 @@
 services:
   - type: web
+    name: serba-nayoh-market-api
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm --prefix 2-server-logika-toko install
+    startCommand: npm --prefix 2-server-logika-toko start
+    initialDeployHook: npm --prefix 2-server-logika-toko run migrate
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_ORIGIN
+        value: https://serba-nayoh-market-frontend.onrender.com
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: serba-nayoh-market-db
+          property: connectionString
+      - key: BOOTSTRAP_ADMIN_NAME
+        sync: false
+      - key: BOOTSTRAP_ADMIN_USERNAME
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+
+  - type: web
     name: serba-nayoh-market-frontend
     runtime: static
     rootDir: 1-tampilan-pengguna
-    buildCommand: "npm install && npm run build"
+    buildCommand: npm install && npm run build
     staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://serba-nayoh-market-api.onrender.com
+
+databases:
+  - name: serba-nayoh-market-db
+    databaseName: serbanayoh
+    user: serbanayoh
+    region: singapore
+    plan: free
+    ipAllowList: []
