@@ -1,0 +1,2 @@
+const express=require("express"),r=express.Router(),a=require("../akses-penyimpanan/baca-tulis-stok"),peringatan=require("../aturan-toko/peringatan-stok-menipis"),auth=require("../penjaga-keamanan/cek-token-login");
+r.use(auth);r.get("/",async(q,s,n)=>{try{s.json(await a.ringkasan());}catch(e){n(e);}});r.get("/menipis",async(q,s,n)=>{try{s.json(await peringatan());}catch(e){n(e);}});module.exports=r;

@@ -1,0 +1,2 @@
+const express=require("express"),r=express.Router(),a=require("../akses-penyimpanan/baca-tulis-penjualan"),proses=require("../aturan-toko/proses-penjualan"),auth=require("../penjaga-keamanan/cek-token-login");
+r.use(auth);r.get("/",async(q,s,n)=>{try{s.json(await a.daftar());}catch(e){n(e);}});r.post("/",async(q,s,n)=>{try{s.status(201).json(await proses(q.body,q.pengguna));}catch(e){n(e);}});module.exports=r;

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: serba-nayoh-market-frontend
+    runtime: static
+    rootDir: 1-tampilan-pengguna
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: dist

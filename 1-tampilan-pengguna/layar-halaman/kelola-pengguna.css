@@ -1,0 +1,317 @@
+/* Tampilan utama halaman dibuat mudah dibaca pada layar besar maupun ponsel. */
+.kelola-pengguna {
+  box-sizing: border-box;
+  color: #17211b;
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 32px;
+}
+
+.kelola-pengguna *,
+.kelola-pengguna *::before,
+.kelola-pengguna *::after {
+  box-sizing: inherit;
+}
+
+.kelola-pengguna__header,
+.kelola-pengguna__judul-kartu,
+.kelola-pengguna__aksi-form {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.kelola-pengguna__header {
+  margin-bottom: 24px;
+}
+
+.kelola-pengguna__header h1,
+.kelola-pengguna__judul-kartu h2 {
+  margin: 0;
+}
+
+.kelola-pengguna__header h1 {
+  font-size: 30px;
+}
+
+.kelola-pengguna__label {
+  color: #34704e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 6px;
+}
+
+.kelola-pengguna__keterangan,
+.kelola-pengguna__judul-kartu p {
+  color: #637067;
+  margin: 6px 0 0;
+}
+
+.kelola-pengguna__jumlah {
+  background: #e9f4ed;
+  border-radius: 999px;
+  color: #28613d;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+
+/* Kartu memisahkan daftar dari formulir supaya tiap tugas mudah ditemukan. */
+.kelola-pengguna__isi {
+  align-items: start;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+}
+
+.kelola-pengguna__kartu {
+  background: #fff;
+  border: 1px solid #e1e8e3;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgb(25 54 35 / 5%);
+  min-width: 0;
+  padding: 22px;
+}
+
+.kelola-pengguna__judul-kartu {
+  margin-bottom: 20px;
+}
+
+.kelola-pengguna__judul-kartu h2 {
+  font-size: 19px;
+}
+
+.kelola-pengguna__judul-kartu p {
+  font-size: 14px;
+}
+
+.kelola-pengguna__pencarian input,
+.kelola-pengguna__form input,
+.kelola-pengguna__form select {
+  border: 1px solid #cad5cd;
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+  min-height: 42px;
+  padding: 9px 11px;
+  width: 100%;
+}
+
+.kelola-pengguna__pencarian input {
+  min-width: 220px;
+}
+
+.kelola-pengguna__bungkus-tabel {
+  overflow-x: auto;
+}
+
+.kelola-pengguna table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+}
+
+.kelola-pengguna th {
+  color: #637067;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 11px 10px;
+  white-space: nowrap;
+}
+
+.kelola-pengguna td {
+  border-top: 1px solid #edf1ee;
+  font-size: 14px;
+  padding: 13px 10px;
+}
+
+.kelola-pengguna__status {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 9px;
+}
+
+.kelola-pengguna__status--aktif {
+  background: #e8f5ec;
+  color: #28613d;
+}
+
+.kelola-pengguna__status--nonaktif {
+  background: #f0f1f0;
+  color: #616a64;
+}
+
+.kelola-pengguna__tindakan {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.kelola-pengguna__tautan {
+  background: none;
+  border: 0;
+  color: #28613d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  margin-left: 10px;
+  padding: 4px 0;
+}
+
+.kelola-pengguna__tautan:disabled {
+  color: #7d8981;
+  cursor: wait;
+}
+
+.kelola-pengguna__keadaan {
+  background: #f7faf8;
+  border-radius: 8px;
+  color: #637067;
+  padding: 24px;
+  text-align: center;
+}
+
+.kelola-pengguna__form {
+  display: grid;
+  gap: 17px;
+}
+
+.kelola-pengguna__form label {
+  display: grid;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 7px;
+}
+
+.kelola-pengguna__bantuan {
+  color: #637067;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.kelola-pengguna__aksi-form {
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.kelola-pengguna__tombol {
+  background: #28613d;
+  border: 1px solid #28613d;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-height: 42px;
+  padding: 9px 14px;
+}
+
+.kelola-pengguna__tombol--sekunder {
+  background: #fff;
+  color: #28613d;
+}
+
+.kelola-pengguna__tombol:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.kelola-pengguna__peringatan {
+  align-items: center;
+  background: #fff3f0;
+  border: 1px solid #edc2b9;
+  border-radius: 8px;
+  color: #8d3022;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+}
+
+.kelola-pengguna__peringatan button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.kelola-pengguna__sr-only {
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Pada layar sempit formulir berpindah ke bawah daftar dan tabel menjadi kartu. */
+@media (max-width: 900px) {
+  .kelola-pengguna__isi {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .kelola-pengguna {
+    padding: 20px 14px;
+  }
+
+  .kelola-pengguna__header,
+  .kelola-pengguna__judul-kartu {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .kelola-pengguna__pencarian,
+  .kelola-pengguna__pencarian input {
+    width: 100%;
+  }
+
+  .kelola-pengguna table,
+  .kelola-pengguna tbody,
+  .kelola-pengguna tr,
+  .kelola-pengguna td {
+    display: block;
+    width: 100%;
+  }
+
+  .kelola-pengguna thead {
+    display: none;
+  }
+
+  .kelola-pengguna tbody tr {
+    border-top: 1px solid #edf1ee;
+    padding: 8px 0;
+  }
+
+  .kelola-pengguna td {
+    border: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 4px;
+    text-align: right;
+  }
+
+  .kelola-pengguna td::before {
+    color: #637067;
+    content: attr(data-label);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .kelola-pengguna .kelola-pengguna__tindakan {
+    justify-content: flex-end;
+  }
+
+  .kelola-pengguna .kelola-pengguna__tindakan::before {
+    content: "";
+  }
+}
