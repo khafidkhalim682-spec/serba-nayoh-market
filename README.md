@@ -21,7 +21,7 @@ Isi `DATABASE_URL` dan `JWT_SECRET` pada `.env` sebelum menjalankan. Endpoint pe
 1. Buat database PostgreSQL gratis di Neon.
 2. Impor repo ini ke Vercel sebagai satu proyek dengan root direktori repo (bukan subfolder).
 3. Sebelum deploy pertama, tambahkan variabel lingkungan `DATABASE_URL` dari Neon, `JWT_SECRET`, `BOOTSTRAP_ADMIN_NAME`, `BOOTSTRAP_ADMIN_USERNAME`, dan `BOOTSTRAP_ADMIN_PASSWORD` di Vercel.
-4. `vercel.json` menjalankan migrasi database dan build frontend. Migrasi dilacak sehingga build berikutnya tidak menerapkannya ulang.
+4. `vercel.json` menjalankan migrasi database, memasukkan produk contoh, dan build frontend. Migrasi dilacak sehingga build berikutnya tidak menerapkannya ulang.
 5. Setelah deploy pertama berhasil, hapus variabel `BOOTSTRAP_ADMIN_*` dari pengaturan Vercel.
 
 Konfigurasi Render masih tersedia di `render.yaml` sebagai alternatif. Paket gratis ditujukan untuk demo; jangan simpan data toko atau pelanggan sungguhan.

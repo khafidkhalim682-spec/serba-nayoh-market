@@ -26,7 +26,9 @@ const berkasMigrasi = [
   "rancangan-tabel/006-penjualan-dan-pembayaran.sql",
   "rancangan-tabel/007-shift-kasir.sql",
   "rancangan-tabel/008-jejak-aktivitas.sql",
+  "rancangan-tabel/009-atribut-tambahan-produk.sql",
   "data-awal/peran-dan-metode-bayar.sql",
+  "data-awal/produk-contoh-minimarket.sql",
   "tampilan-laporan-siap-pakai/omzet-harian.sql",
   "tampilan-laporan-siap-pakai/barang-terlaris.sql",
 ];
